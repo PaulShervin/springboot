@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost and Found</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <h1>Campus Lost and Found</h1>
+        <p>Report, claim, verify, and recover campus belongings.</p>
+    </div>
+    <button id="refreshBtn" type="button">Refresh Data</button>
+</header>
+
+<main class="layout">
+    <section class="panel">
+        <h2>Create User</h2>
+        <form id="userForm" class="stack">
+            <input name="fullName" placeholder="Full name" required>
+            <input name="email" type="email" placeholder="Email" required>
+            <input name="campusId" placeholder="Campus ID">
+            <input name="phoneNumber" placeholder="Phone number">
+            <select name="role">
+                <option value="STUDENT">Student</option>
+                <option value="STAFF">Staff</option>
+                <option value="ADMIN">Admin</option>
+            </select>
+            <button type="submit">Save User</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Create Category</h2>
+        <form id="categoryForm" class="stack">
+            <input name="name" placeholder="Category name" required>
+            <textarea name="description" placeholder="Description"></textarea>
+            <button type="submit">Save Category</button>
+        </form>
+    </section>
+
+    <section class="panel wide">
+        <h2>Report Lost or Found Item</h2>
+        <form id="reportForm" class="grid-form">
+            <input name="itemName" placeholder="Item name" required>
+            <select name="reportType" required>
+                <option value="LOST">Lost</option>
+                <option value="FOUND">Found</option>
+            </select>
+            <select name="reporterId" id="reporterSelect" required></select>
+            <select name="categoryId" id="categorySelect" required></select>
+            <input name="location" placeholder="Location" required>
+            <input name="eventDate" type="date">
+            <input name="brand" placeholder="Brand">
+            <input name="color" placeholder="Color">
+            <input name="imageUrl" placeholder="Image URL">
+            <textarea name="description" placeholder="Description" required></textarea>
+            <button type="submit">Submit Report</button>
+        </form>
+    </section>
+
+    <section class="panel wide">
+        <div class="section-head">
+            <h2>Browse Reports</h2>
+            <form id="searchForm" class="filters">
+                <input name="keyword" placeholder="Search item, location, details">
+                <select name="type">
+                    <option value="">All types</option>
+                    <option value="LOST">Lost</option>
+                    <option value="FOUND">Found</option>
+                </select>
+                <select name="status">
+                    <option value="">All status</option>
+                    <option value="OPEN">Open</option>
+                    <option value="CLAIMED">Claimed</option>
+                    <option value="RETURNED">Returned</option>
+                    <option value="CLOSED">Closed</option>
+                    <option value="REJECTED">Rejected</option>
+                </select>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <div id="reportsList" class="cards"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Submit Claim</h2>
+        <form id="claimForm" class="stack">
+            <select name="reportId" id="claimReportSelect" required></select>
+            <select name="claimantId" id="claimantSelect" required></select>
+            <textarea name="ownershipProof" placeholder="Ownership proof" required></textarea>
+            <button type="submit">Submit Claim</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Admin Verify Claim</h2>
+        <form id="verifyClaimForm" class="stack">
+            <select name="claimId" id="claimSelect" required></select>
+            <select name="verifierId" id="verifierSelect" required></select>
+            <select name="status">
+                <option value="APPROVED">Approve</option>
+                <option value="REJECTED">Reject</option>
+            </select>
+            <textarea name="adminRemarks" placeholder="Admin remarks"></textarea>
+            <button type="submit">Update Claim</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Send Message</h2>
+        <form id="messageForm" class="stack">
+            <select name="reportId" id="messageReportSelect" required></select>
+            <select name="senderId" id="senderSelect" required></select>
+            <select name="recipientId" id="recipientSelect" required></select>
+            <textarea name="message" placeholder="Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Notifications</h2>
+        <div class="stack">
+            <select id="notificationUserSelect"></select>
+            <button id="loadNotificationsBtn" type="button">Load Notifications</button>
+        </div>
+        <div id="notificationsList" class="feed"></div>
+    </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
